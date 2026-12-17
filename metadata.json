@@ -1,8 +1,6 @@
 {
-  "name": "Acampers2028",
-  "description": "Aplicativo de controle para organização e arrecadação de valores para o acampamento Acampa Central 2028.",
+  "name": "Comunica! - Boletim Digital da Igreja",
+  "description": "Boletim Informativo Digital Comunica! para a IBCIP com avisos, programação dos cultos, mensagem pastoral e cartazes em alta definição.",
   "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
