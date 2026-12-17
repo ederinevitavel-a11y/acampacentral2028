@@ -1,70 +1,177 @@
-export type BulletinStatus = 'Publicado' | 'Rascunho';
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
-export type EventCategory = 'Culto' | 'Jovens' | 'Adolescentes' | 'Infantil' | 'Casais' | 'Especial' | 'Evento' | 'Aviso';
-
-export interface ChurchEvent {
+export interface Transaction {
   id: string;
-  title: string;
-  category: EventCategory;
-  dayOfWeek?: string;
   date: string;
-  time: string;
-  location: string;
   description: string;
-  imageUrl?: string;
-  imageFit?: 'contain' | 'cover';
-  highlight?: boolean;
-  tags?: string[];
-  createdAt: string;
+  type: 'revenue' | 'expense';
+  amount: number;
+  project: 'Sabor Central' | 'Brilho Celeste' | 'Conecta Central' | 'Brasa & Graça' | 'Receba sua Benção';
+  timestamp: number;
 }
 
-export interface PastoralMessage {
+export interface SaborCentralEntry {
   id: string;
-  title: string;
-  pastorName: string;
-  pastorTitle: string;
-  pastorPhotoUrl: string;
-  verse: string;
-  verseReference: string;
-  content: string;
   date: string;
+  item: string;
+  quantitySold: number;
+  unitCost: number;
+  totalCost: number;
+  totalRevenue: number;
+  profit: number;
+  isPaid: boolean;
+  timestamp: number;
 }
 
-export interface Notice {
+export interface BrasaGracaEntry {
   id: string;
-  title: string;
-  category: string;
-  content: string;
-  importance: 'Baixa' | 'Média' | 'Alta';
   date: string;
-  contactName?: string;
+  item: string;
+  quantitySold: number;
+  unitCost: number;
+  totalCost: number;
+  totalRevenue: number;
+  profit: number;
+  isPaid: boolean;
+  timestamp: number;
 }
 
-export interface WeeklyBulletin {
+export interface BrilhoCelesteClient {
   id: string;
-  editionNumber: string;
-  weekRange: string;
-  themeVerse: string;
-  themeVerseRef: string;
-  status: BulletinStatus;
-  publishedAt: string;
-  churchName: string;
-  churchAddress: string;
-  churchLogoUrl?: string;
-  events: ChurchEvent[];
-  pastoral: PastoralMessage;
-  notices: Notice[];
-}
-
-export interface AuthorizedUser {
-  id: string;
-  email: string;
   name: string;
-  role: 'Administrador' | 'Editor' | 'Pastor';
-  addedAt: string;
-  avatarUrl?: string;
+  phone?: string;
+  carInfo?: string;
+  packageName: '1 Lavagem' | '2 Lavagens' | '4 Lavagens';
+  totalWashesBought: number;
+  washesRemaining: number;
+  packagePrice: number;
+  isPaid: boolean;
+  paymentDate?: string;
+  timestamp: number;
 }
 
-export type PublicTabType = 'inicio' | 'pastoral' | 'programacao' | 'avisos';
+export interface BrilhoCelesteWash {
+  id: string;
+  date: string;
+  timeSlot: string; // "09:00", "09:15", ..., "15:00"
+  clientId?: string; // Optional if we allow one-off washes without registration, but user asked for registration
+  clientName: string;
+  packageName: '1 Lavagem' | '2 Lavagens' | '4 Lavagens';
+  packagePrice: number;
+  isPaid: boolean;
+  timestamp: number;
+}
 
-export type AdminTabType = 'editor' | 'avisos' | 'ai_upload' | 'qrcode';
+export interface BrilhoCelesteExpense {
+  id: string;
+  date: string;
+  description: string;
+  amount: number;
+  timestamp: number;
+}
+
+export interface ConectaCentralEvent {
+  id: string;
+  date: string;
+  name: string;
+  description?: string;
+  totalRevenue: number;
+  totalExpense: number;
+  profit: number;
+  participantCount: number;
+  timestamp: number;
+}
+
+export interface RecebaSuabencaoRaffle {
+  id: string;
+  date: string;
+  prize: string;
+  participantsCount: number;
+  winnerName: string;
+  ticketPrice: number;
+  totalRevenue: number;
+  timestamp: number;
+}
+
+export interface Installment {
+  id: string;
+  participantId: string;
+  participantName: string;
+  amount: number;
+  paidAmount: number;
+  month: string; // "YYYY-MM"
+  dueDate: string; // "YYYY-MM-DD"
+  isPaid: boolean;
+  observation?: string;
+  paidByEmail?: string | null;
+  paidAt?: string | null;
+  timestamp: number;
+}
+
+export interface PaymentHistory {
+  id: string;
+  participantId: string;
+  participantName: string;
+  amountPaid: number;
+  date: string; // ISO string
+  paidByEmail: string;
+  description: string;
+  timestamp: number;
+}
+
+export interface Dependent {
+  id: string;
+  name: string;
+  rg?: string;
+  birthDate: string;
+  relationship: string;
+  ageAtCamp: number;
+  paymentType: 'Inteira' | 'Meia' | 'Isento';
+}
+
+export interface Participant {
+  id: string;
+  name: string;
+  rg: string;
+  phone?: string;
+  birthDate: string;
+  ageAtCamp: number;
+  paymentType: 'Inteira' | 'Meia' | 'Isento';
+  transport: 'Carro' | 'Ônibus';
+  dependents?: Dependent[];
+  totalValue?: number;
+  installments?: number;
+  installmentMode?: 'monthly' | 'custom';
+  dueDay?: number;
+  observation?: string;
+  isPaid: boolean;
+  timestamp: number;
+}
+
+export interface CampExpense {
+  id: string;
+  installmentNumber: number;
+  dueDate: string; // "YYYY-MM-DD"
+  amount: number;
+  isPaid: boolean;
+  paymentDate?: string;
+  observation?: string;
+  timestamp: number;
+}
+
+export interface CampEvent {
+  id: string;
+  name: string;
+  category: string;
+  date: string; // "YYYY-MM-DD"
+  grossRevenue: number;
+  totalExpense: number;
+  netCash: number;
+  observation?: string;
+  timestamp: number;
+}
+
+export type AppTab = 'dashboard' | 'participantes';
